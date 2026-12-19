@@ -1,0 +1,16 @@
+{
+  "version": "1.0",
+  "currency": "USD",
+  "holdMinutes": 15,
+  "holdExtensionMinutes": 15,
+  "maxTravellersPerBooking": 6,
+  "minConnectionMinutes": 60,
+  "cancellationFeePerTraveller": { "SAVER": 100, "FLEX": 0, "BUSINESS": 50 },
+  "changeFeePerTraveller": { "SAVER": 75, "FLEX": 0, "BUSINESS": 0 },
+  "managerApprovalAbove": 500,
+  "checkInOpensHoursBefore": 24,
+  "checkInClosesMinutesBefore": 60,
+  "freeBagsPerTraveller": 1,
+  "extraBagFee": 40,
+  "maxBagsPerTraveller": 4
+}

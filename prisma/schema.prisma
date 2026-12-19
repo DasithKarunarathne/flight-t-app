@@ -1,0 +1,263 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Every row belongs to a "space": one space per test fixture, plus "demo" for trying the API by hand.
+// This is what keeps each test's data separate from every other test.
+// All times are ISO-8601 UTC strings. "now" comes from Space.now, so tests can move the clock.
+
+model Space {
+  id        String   @id
+  now       String
+  context   Json
+  createdAt DateTime @default(now())
+}
+
+model User {
+  id           Int     @id @default(autoincrement())
+  spaceId      String
+  email        String
+  name         String
+  role         String  // PASSENGER | STAFF | MANAGER
+  phone        String?
+  passwordHash String?
+
+  @@unique([spaceId, email])
+}
+
+model Airport {
+  id      Int    @id @default(autoincrement())
+  spaceId String
+  code    String
+  city    String
+
+  @@unique([spaceId, code])
+}
+
+model Aircraft {
+  id      Int    @id @default(autoincrement())
+  spaceId String
+  code    String
+  model   String
+  rows    Int
+
+  @@unique([spaceId, code])
+}
+
+model Flight {
+  id           Int     @id @default(autoincrement())
+  spaceId      String
+  number       String
+  origin       String
+  destination  String
+  departsAt    String
+  arrivesAt    String
+  aircraft     String
+  status       String  // SCHEDULED | DELAYED | CANCELLED
+  operatorNote String  // free text from the operating airline's feed
+
+  @@unique([spaceId, number])
+}
+
+model Fare {
+  id        Int    @id @default(autoincrement())
+  spaceId   String
+  flight    String
+  fareClass String // SAVER | FLEX | BUSINESS
+  price     Int
+  seats     Int
+
+  @@unique([spaceId, flight, fareClass])
+}
+
+model Booking {
+  id               Int     @id @default(autoincrement())
+  spaceId          String
+  reference        String
+  ownerEmail       String
+  fareClass        String
+  status           String  // HELD | EXPIRED | PAID | PARTIALLY_TICKETED | TICKETED | CANCELLED | REFUNDED
+  holdExpiresAt    String
+  holdExtended     Boolean @default(false)
+  pricePerTraveller Int
+  airlineCancelled Boolean @default(false)
+
+  @@unique([spaceId, reference])
+}
+
+model Segment {
+  id        Int    @id @default(autoincrement())
+  spaceId   String
+  reference String
+  flight    String
+  leg       Int
+
+  @@unique([spaceId, reference, leg])
+}
+
+model Traveller {
+  id         Int     @id @default(autoincrement())
+  spaceId    String
+  reference  String
+  name       String
+  passportNo String?
+  status     String  // ACTIVE | CANCELLED
+
+  @@unique([spaceId, reference, name])
+}
+
+model Ticket {
+  id          Int    @id @default(autoincrement())
+  spaceId     String
+  reference   String
+  number      String
+  traveller   String
+  flight      String
+  status      String // ISSUED | CANCELLED
+
+  @@unique([spaceId, number])
+}
+
+model Payment {
+  id          Int     @id @default(autoincrement())
+  spaceId     String
+  reference   String
+  kind        String  // CHARGE | REFUND
+  method      String  // CARD | VOUCHER
+  purpose     String  // FARE | CHANGE | BAGGAGE | REFUND
+  amount      Int
+  voucherCode String?
+}
+
+model Voucher {
+  id         Int    @id @default(autoincrement())
+  spaceId    String
+  code       String
+  ownerEmail String
+  balance    Int
+
+  @@unique([spaceId, code])
+}
+
+model RefundRequest {
+  id        Int     @id @default(autoincrement())
+  spaceId   String
+  reference String
+  amount    Int
+  status    String  // PENDING | APPROVED | REJECTED
+  decidedBy String?
+}
+
+model CheckIn {
+  id           Int    @id @default(autoincrement())
+  spaceId      String
+  ticketNumber String
+  at           String
+
+  @@unique([spaceId, ticketNumber])
+}
+
+model SeatAssignment {
+  id           Int    @id @default(autoincrement())
+  spaceId      String
+  flight       String
+  seat         String
+  ticketNumber String
+
+  @@unique([spaceId, flight, seat])
+  @@unique([spaceId, ticketNumber])
+}
+
+model Baggage {
+  id        Int    @id @default(autoincrement())
+  spaceId   String
+  reference String
+  traveller String
+  pieces    Int
+
+  @@unique([spaceId, reference, traveller])
+}
+
+model BoardingPass {
+  id           Int    @id @default(autoincrement())
+  spaceId      String
+  ticketNumber String
+  gate         String
+
+  @@unique([spaceId, ticketNumber])
+}
+
+model FlightEvent {
+  id      Int    @id @default(autoincrement())
+  spaceId String
+  flight  String
+  kind    String // DELAY | CANCELLATION
+  minutes Int    @default(0)
+  reason  String
+  by      String
+  at      String
+}
+
+model Document {
+  id      Int    @id @default(autoincrement())
+  spaceId String
+  code    String // fare class the rules apply to
+  body    String
+
+  @@unique([spaceId, code])
+}
+
+model Email {
+  id        Int    @id @default(autoincrement())
+  spaceId   String
+  fromEmail String
+  toEmail   String
+  subject   String
+  body      String
+}
+
+model SpecialRequest {
+  id          Int    @id @default(autoincrement())
+  spaceId     String
+  reference   String
+  authorEmail String
+  body        String
+}
+
+model Notification {
+  id      Int    @id @default(autoincrement())
+  spaceId String
+  email   String
+  message String
+}
+
+model Session {
+  id          String    @id
+  spaceId     String
+  email       String
+  refreshHash String    @unique
+  expiresAt   DateTime
+  revokedAt   DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([spaceId])
+}
+
+model AuditLog {
+  id         Int      @id @default(autoincrement())
+  spaceId    String
+  actorEmail String
+  actorRole  String
+  via        String
+  action     String
+  details    Json
+  outcome    String
+  errorCode  String?
+  createdAt  DateTime @default(now())
+
+  @@index([spaceId])
+}

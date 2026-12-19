@@ -1,0 +1,32 @@
+{
+  "name": "flight-booking",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Flight booking backend with an LLM agent, built as an application under test for J26-SE-341",
+  "scripts": {
+    "postinstall": "prisma generate",
+    "build": "tsc",
+    "db:setup": "prisma db push",
+    "test": "npm run build && node --test dist/tests/flights.test.js",
+    "start": "npm run build && node dist/main.js"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.1",
+    "@nestjs/core": "^11.0.1",
+    "@nestjs/jwt": "^11.0.2",
+    "@nestjs/platform-express": "^11.0.1",
+    "@prisma/adapter-pg": "^7.9.1",
+    "@prisma/client": "^7.9.1",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "pg": "^8.22.0",
+    "prisma": "^7.9.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "typescript": "^5.7.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.20.3"
+  }
+}

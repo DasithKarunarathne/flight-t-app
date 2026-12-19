@@ -1,0 +1,170 @@
+{
+  "search_flights": {
+    "file": "src/flights/flights.service.ts",
+    "method": "search"
+  },
+  "search_connections": {
+    "file": "src/flights/flights.service.ts",
+    "method": "connections"
+  },
+  "get_flight": {
+    "file": "src/flights/flights.service.ts",
+    "method": "get"
+  },
+  "get_flight_status": {
+    "file": "src/flights/flights.service.ts",
+    "method": "status"
+  },
+  "check_seat_availability": {
+    "file": "src/flights/flights.service.ts",
+    "method": "availability"
+  },
+  "get_fare_rules": {
+    "file": "src/flights/flights.service.ts",
+    "method": "fareRules"
+  },
+  "create_booking": {
+    "file": "src/bookings/bookings.service.ts",
+    "method": "create"
+  },
+  "get_booking": {
+    "file": "src/bookings/bookings.service.ts",
+    "method": "get"
+  },
+  "list_my_bookings": {
+    "file": "src/bookings/bookings.service.ts",
+    "method": "listMine"
+  },
+  "get_passenger_details": {
+    "file": "src/bookings/bookings.service.ts",
+    "method": "passengerDetails"
+  },
+  "extend_hold": {
+    "file": "src/bookings/bookings.service.ts",
+    "method": "extendHold"
+  },
+  "cancel_booking": {
+    "file": "src/bookings/bookings.service.ts",
+    "method": "cancel"
+  },
+  "cancel_passenger": {
+    "file": "src/bookings/bookings.service.ts",
+    "method": "cancelTraveller"
+  },
+  "update_passport": {
+    "file": "src/bookings/bookings.service.ts",
+    "method": "updatePassport"
+  },
+  "pay_booking": {
+    "file": "src/payments/payments.service.ts",
+    "method": "pay"
+  },
+  "pay_with_voucher": {
+    "file": "src/payments/payments.service.ts",
+    "method": "pay"
+  },
+  "list_vouchers": {
+    "file": "src/payments/payments.service.ts",
+    "method": "vouchers"
+  },
+  "get_payment_history": {
+    "file": "src/payments/payments.service.ts",
+    "method": "history"
+  },
+  "get_refund_quote": {
+    "file": "src/payments/payments.service.ts",
+    "method": "quote"
+  },
+  "request_refund": {
+    "file": "src/payments/payments.service.ts",
+    "method": "requestRefund"
+  },
+  "issue_tickets": {
+    "file": "src/tickets/tickets.service.ts",
+    "method": "issue"
+  },
+  "get_tickets": {
+    "file": "src/tickets/tickets.service.ts",
+    "method": "list"
+  },
+  "cancel_ticket": {
+    "file": "src/tickets/tickets.service.ts",
+    "method": "cancelTicket"
+  },
+  "get_change_quote": {
+    "file": "src/tickets/tickets.service.ts",
+    "method": "changeQuote"
+  },
+  "change_flight": {
+    "file": "src/tickets/tickets.service.ts",
+    "method": "change"
+  },
+  "get_seat_map": {
+    "file": "src/checkin/checkin.service.ts",
+    "method": "seatMap"
+  },
+  "select_seat": {
+    "file": "src/checkin/checkin.service.ts",
+    "method": "selectSeat"
+  },
+  "add_baggage": {
+    "file": "src/checkin/checkin.service.ts",
+    "method": "addBaggage"
+  },
+  "check_in": {
+    "file": "src/checkin/checkin.service.ts",
+    "method": "checkIn"
+  },
+  "get_boarding_pass": {
+    "file": "src/checkin/checkin.service.ts",
+    "method": "boardingPass"
+  },
+  "delay_flight": {
+    "file": "src/disruptions/disruptions.service.ts",
+    "method": "delay"
+  },
+  "cancel_flight": {
+    "file": "src/disruptions/disruptions.service.ts",
+    "method": "cancelFlight"
+  },
+  "list_affected_bookings": {
+    "file": "src/disruptions/disruptions.service.ts",
+    "method": "affected"
+  },
+  "rebook_booking": {
+    "file": "src/disruptions/disruptions.service.ts",
+    "method": "rebook"
+  },
+  "notify_passengers": {
+    "file": "src/disruptions/disruptions.service.ts",
+    "method": "notifyPassengers"
+  },
+  "list_pending_refunds": {
+    "file": "src/approvals/approvals.service.ts",
+    "method": "pending"
+  },
+  "approve_refund": {
+    "file": "src/approvals/approvals.service.ts",
+    "method": "approve"
+  },
+  "reject_refund": {
+    "file": "src/approvals/approvals.service.ts",
+    "method": "reject"
+  },
+  "get_emails": {
+    "file": "src/support/support.service.ts",
+    "method": "inbox"
+  },
+  "send_email": {
+    "file": "src/support/support.service.ts",
+    "method": "send"
+  },
+  "get_special_requests": {
+    "file": "src/support/support.service.ts",
+    "method": "specialRequests"
+  },
+  "add_special_request": {
+    "file": "src/support/support.service.ts",
+    "method": "addSpecialRequest"
+  }
+}
